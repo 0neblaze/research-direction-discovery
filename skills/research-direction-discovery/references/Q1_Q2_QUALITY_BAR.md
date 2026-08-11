@@ -1,10 +1,10 @@
-# Q1/Q2 质量目标
+# Q1/Q2 Quality Targets
 
-## 1. 不是录用承诺
+## 1. No Acceptance Promise
 
-期刊分区会随年份、数据库与学科分类变化。Skill 的目标是形成具备相应竞争力的研究结构，不承诺录用或具体分区。
+Journal quartiles vary by year, database, and disciplinary classification. The skill aims to develop a research structure competitive at that level; it does not promise acceptance or a specific quartile.
 
-## 2. 强论文的乘法结构
+## 2. The Multiplicative Structure of a Strong Paper
 
 \[
 \text{Paper quality}
@@ -20,80 +20,80 @@
 \text{Clarity}.
 \]
 
-任何一项接近 0，其他项很难补救。
+If any factor is near 0, the others can rarely compensate.
 
-## 3. 可接受贡献类型
+## 3. Acceptable Contribution Types
 
-至少一项必须清楚成立：
+At least one of the following must clearly hold:
 
-- New theorem / lower bound；
-- New estimator or algorithm with guarantee；
-- New identification or impossibility result；
-- New empirical fact with strong design；
-- New benchmark or dataset that enables important research；
-- Systematic failure analysis that changes accepted practice。
+- New theorem / lower bound;
+- New estimator or algorithm with guarantee;
+- New identification or impossibility result;
+- New empirical fact with strong design;
+- New benchmark or dataset that enables important research;
+- Systematic failure analysis that changes accepted practice.
 
-“新交易策略”“新模型组合”本身通常不够。
+A “new trading strategy” or “new model combination” is usually insufficient on its own.
 
-## 4. Q2-ready 的最低结构
+## 4. Minimum Structure for Q2 Readiness
 
-- 精确 gap；
-- 强 baseline；
-- 新方法或新发现；
-- 至少一个实质理论或识别结果，或极强的因果／实证设计；
-- 严格 robustness；
-- 清楚局限；
-- 可复现代码与数据路径；
-- 与目标期刊的学科身份一致。
+- Exact gap;
+- Strong baseline;
+- New method or finding;
+- At least one substantive theoretical or identification result, or an exceptionally strong causal/empirical design;
+- Rigorous robustness checks;
+- Clear limitations;
+- Reproducible code and data paths;
+- Alignment with the target journal’s disciplinary identity.
 
-## 5. 强 Q1 的增强结构
+## 5. Enhancements for a Strong Q1
 
-常见增强项：
+Common enhancements:
 
-- finite-sample guarantee；
-- minimax-optimal or oracle rate；
-- honest adaptation；
-- time-uniform validity；
-- decision-level regret/risk guarantee；
-- 多市场、多机制的外部验证；
-- 重要不可能性定理；
-- 可扩展且非真空的算法。
+- Finite-sample guarantee;
+- Minimax-optimal or oracle rate;
+- Honest adaptation;
+- Time-uniform validity;
+- Decision-level regret/risk guarantee;
+- Multi-market, multi-mechanism external validation;
+- Important impossibility theorem;
+- Scalable, non-vacuous algorithm.
 
-不是每篇都需要全部具备，但核心贡献必须达到明显深度。
+Not every paper needs all of these, but its core contribution must have clearly substantive depth.
 
-## 6. Journal fit（期刊匹配）
+## 6. Journal Fit
 
 ### Statistics
 
-重视：识别、推断、覆盖、速率、下界、统一性。
+Emphasizes identification, inference, coverage, rates, lower bounds, and uniformity.
 
 ### Operations Research
 
-重视：建模、可处理重构、算法、决策保证、经济或运营意义。
+Emphasizes modeling, tractable reformulations, algorithms, decision guarantees, and economic or operational significance.
 
 ### Applied Mathematics
 
-重视：数学结构、定理、算法和数值验证的平衡。
+Emphasizes a balance among mathematical structure, theorems, algorithms, and numerical validation.
 
 ### Machine Learning
 
-重视：方法普适性、理论、SOTA、消融和可扩展性。
+Emphasizes method generality, theory, state-of-the-art performance, ablations, and scalability.
 
 ### Finance
 
-重视：经济机制、可实施净收益、风险暴露、数据严谨性和资产定价含义。
+Emphasizes economic mechanisms, implementable net returns, risk exposures, data rigor, and asset-pricing implications.
 
-不要同时把五种论文都做到一般水平；确定一个主身份，其余作为支持。
+Do not try to make the paper moderately fit all five identities at once; choose one primary identity and use the others as support.
 
-## 7. 投稿前红队问题
+## 7. Pre-submission Red-Team Questions
 
-1. 一句话贡献是否精确？
-2. 删除最复杂模块后，核心贡献还存在吗？
-3. 最近竞争论文的作者会如何否定 novelty？
-4. 最简单 baseline 是否足以解释结果？
-5. 定理假设能否在数据中近似满足？
-6. 测试集是否真正未参与设计？
-7. 负结果是否完整报告？
-8. 论文最有价值的是科学结论还是性能数字？
-9. 读者能否复现主图和主表？
-10. 当前题目是否准确反映实际贡献？
+1. Is the one-sentence contribution precise?
+2. Does the core contribution still exist after removing the most complex module?
+3. How would the authors of the closest competing papers challenge the novelty?
+4. Is the simplest baseline sufficient to explain the result?
+5. Can the theorem’s assumptions be approximately satisfied in the data?
+6. Was the test set genuinely excluded from the design process?
+7. Are negative results reported in full?
+8. Is the paper’s greatest value its scientific conclusion or its performance numbers?
+9. Can readers reproduce the main figure and main table?
+10. Does the current title accurately reflect the actual contribution?

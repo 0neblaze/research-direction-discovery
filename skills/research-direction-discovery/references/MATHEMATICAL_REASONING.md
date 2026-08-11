@@ -1,34 +1,34 @@
-# 数学推断与形式化协议
+# Mathematical Reasoning and Formalization Protocol
 
-## 目录
+## Contents
 
-- [1. 从对象开始](#1-从对象开始)
-- [2. 标准形式](#2-标准形式)
-- [3. Parameter 与 target 分离](#3-parameter-与-target-分离)
-- [4. 最小模型原则](#4-最小模型原则)
-- [5. 边界检查](#5-边界检查)
-- [6. Proof obligations（证明义务）](#6-proof-obligations证明义务)
-- [7. 反例优先](#7-反例优先)
-- [8. Honest adaptation（诚实自适应）](#8-honest-adaptation诚实自适应)
-- [9. 数值现象与定理](#9-数值现象与定理)
-- [10. 决策层闭环](#10-决策层闭环)
-- [11. 可分享的推理记录](#11-可分享的推理记录)
+- [1. Start with the Object](#1-start-with-the-object)
+- [2. Standard Form](#2-standard-form)
+- [3. Separate Parameters from Targets](#3-separate-parameters-from-targets)
+- [4. Minimal Model Principle](#4-minimal-model-principle)
+- [5. Boundary Checks](#5-boundary-checks)
+- [6. Proof Obligations](#6-proof-obligations)
+- [7. Counterexamples First](#7-counterexamples-first)
+- [8. Honest Adaptation](#8-honest-adaptation)
+- [9. Numerical Phenomena and Theorems](#9-numerical-phenomena-and-theorems)
+- [10. Close the Loop at the Decision Layer](#10-close-the-loop-at-the-decision-layer)
+- [11. Shareable Reasoning Records](#11-shareable-reasoning-records)
 
-## 1. 从对象开始
+## 1. Start with the Object
 
-每个候选问题必须明确：
+For every candidate problem, specify:
 
-- probability space（概率空间）；
-- observables（可观测量）；
-- latent variables（潜变量）；
-- information set（信息集）；
-- parameter space（参数空间）；
-- target functional（目标泛函）；
-- loss / risk（损失／风险）；
-- metric / topology（度量／拓扑）；
-- estimator or decision rule（估计量或决策规则）。
+- probability space;
+- observables;
+- latent variables;
+- information set;
+- parameter space;
+- target functional;
+- loss / risk;
+- metric / topology;
+- estimator or decision rule.
 
-## 2. 标准形式
+## 2. Standard Form
 
 ```text
 [D] Definitions
@@ -41,104 +41,104 @@
 [KILL] Counterexample or impossibility risk
 ```
 
-## 3. Parameter 与 target 分离
+## 3. Separate Parameters from Targets
 
-不要默认完整参数不可识别就意味着目标不可识别。研究：
+Do not assume that non-identifiability of the full parameter implies non-identifiability of the target. Study the mapping:
 
 \[
 \theta \mapsto \psi(\theta)
 \]
 
-中，真正需要的是 target \(\psi(\theta)\) 的稳定性、识别和推断，而不是所有参数坐标。
+What is actually needed is stability, identification, and inference for the target \(\psi(\theta)\), not for every parameter coordinate.
 
-检查：
+Check:
 
-- label symmetry；
-- nuisance parameters；
-- quotient space；
-- prediction-equivalent parameters；
-- decision-equivalent distributions。
+- label symmetry;
+- nuisance parameters;
+- quotient space;
+- prediction-equivalent parameters;
+- decision-equivalent distributions.
 
-## 4. 最小模型原则
+## 4. Minimal Model Principle
 
-从下列顺序升级：
+Increase complexity in the following order:
 
-1. 标量；
-2. 两状态／两组；
-3. 同方差或线性结构；
-4. 固定模型阶数；
-5. 固定时点；
-6. 低维；
-7. 完全参数化。
+1. scalar;
+2. two states / two groups;
+3. homoscedastic or linear structure;
+4. fixed model order;
+5. fixed time point;
+6. low-dimensional;
+7. fully parameterized.
 
-基础现象和最小定理成立后，才增加维度、非参数性、时间一致性或多阶段决策。
+Only after the basic phenomenon and minimal theorem hold should you add dimensionality, nonparametric structure, temporal consistency, or multistage decisions.
 
-## 5. 边界检查
+## 5. Boundary Checks
 
-必须检查：
+Check at least:
 
-- 信号趋于 0；
-- 两状态或两成分合并；
-- 方差趋于 0 或无穷；
-- 样本量趋于无穷；
-- 维数随样本增长；
-- 稀有状态概率趋于 0；
-- 转移矩阵接近不可遍历；
-- 约束集退化；
-- 交易成本趋于 0 或很大；
-- 模型错设。
+- the signal tending to 0;
+- two states or components merging;
+- the variance tending to 0 or infinity;
+- the sample size tending to infinity;
+- the dimension growing with the sample size;
+- the probability of a rare state tending to 0;
+- the transition matrix approaching non-ergodicity;
+- the constraint set degenerating;
+- transaction costs tending to 0 or becoming large;
+- model misspecification.
 
-## 6. Proof obligations（证明义务）
+## 6. Proof Obligations
 
-每个目标定理列出：
+For every target theorem, list:
 
-1. 结论的精确量词；
-2. 概率是对什么随机性；
-3. 固定点态还是 uniform；
-4. 已知常数还是未知常数；
-5. 假设是否可验证或可校准；
-6. 是否与算法输出完全对应；
-7. 收敛速度是否 non-vacuous；
-8. 边界附近是否爆炸；
-9. 是否只是已有定理的直接 corollary；
-10. 是否存在匹配下界。
+1. the exact quantifiers in the conclusion;
+2. what randomness the probability is over;
+3. whether the result is pointwise or uniform;
+4. whether constants are known or unknown;
+5. whether assumptions are verifiable or can be calibrated;
+6. whether the result corresponds exactly to the algorithm output;
+7. whether the convergence rate is non-vacuous;
+8. whether the result explodes near the boundary;
+9. whether it is merely a direct corollary of an existing theorem;
+10. whether a matching lower bound exists.
 
-## 7. 反例优先
+## 7. Counterexamples First
 
-对每项主张先构造最简单反例：
+For every claim, first construct the simplest counterexample:
 
-- 相同观测分布、不同参数；
-- 参数差异很大、目标相同；
-- 样本外失效但样本内完美；
-- 高覆盖但集合无限大；
-- 更复杂模型被简单模型支配；
-- 因标签置换导致伪差异。
+- the same observed distribution with different parameters;
+- large parameter differences with the same target;
+- perfect in-sample performance but out-of-sample failure;
+- high coverage but an infinitely large set;
+- a complex model dominated by a simple model;
+- spurious differences caused by label permutation.
 
-## 8. Honest adaptation（诚实自适应）
+## 8. Honest Adaptation
 
-当希望同时获得 uniform coverage（统一覆盖）和 adaptive diameter（自适应直径）时，必须主动检索不可能性结果。若一般情况下不可能：
+When seeking both uniform coverage and adaptive diameter, actively search for impossibility results. If this is impossible in general:
 
-- 证明下界；
-- 引入最小 separation；
-- 引入 self-similarity；
-- 限制参数类；
-- 接受较弱覆盖；
-- 或转为局部／点态结果。
+- prove a lower bound;
+- impose minimum separation;
+- impose self-similarity;
+- restrict the parameter class;
+- accept weaker coverage;
+- or switch to a local / pointwise result.
 
-## 9. 数值现象与定理
+## 9. Numerical Phenomena and Theorems
 
-数值模拟可：
+Numerical simulations can:
 
-- 发现现象；
-- 排除错误猜想；
-- 验证速率；
-- 定位边界。
+- reveal phenomena;
+- rule out false conjectures;
+- verify rates;
+- locate boundaries.
 
-但不能证明一般覆盖、最优性或一致性。实验发现必须标 `[E]`，目标理论标 `[T]`。
+However, they cannot prove general coverage, optimality, or consistency. Mark experimental findings with `[E]` and target theory with `[T]`.
 
-## 10. 决策层闭环
+## 10. Close the Loop at the Decision Layer
 
-统计对象进入优化后，检查：
+After a statistical object enters optimization, check:
 
 \[
 \text{estimation error}
@@ -150,15 +150,15 @@
 \text{true risk / regret}.
 \]
 
-理想结果应有风险控制或 regret bound，而不只是更好的回测指标。
+Ideally, the result should include risk control or a regret bound, not merely improved backtest metrics.
 
-## 11. 可分享的推理记录
+## 11. Shareable Reasoning Records
 
-不要求输出隐藏思维过程。应输出可审计内容：
+There is no need to output hidden reasoning. Output auditable content:
 
-- 使用的假设；
-- 关键推导；
-- 反例；
-- 证明义务；
-- 缺口；
-- 为什么当前结论成立或不成立。
+- assumptions used;
+- key derivations;
+- counterexamples;
+- proof obligations;
+- gaps;
+- why the current conclusion holds or does not hold.

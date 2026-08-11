@@ -1,19 +1,19 @@
-# 输出与状态模板
+# Output and State Templates
 
-## 1. 普通轮次
+## 1. Standard Round
 
 ```markdown
-## 当前结论
+## Current Conclusion
 
-## 从用户回答中新学到的内容
+## What Was Newly Learned from the User’s Answer
 
-## 研究状态变化
+## Changes in Research State
 
-## 证据与数学状态
+## Evidence and Mathematical Status
 
-## 当前最大风险
+## Current Greatest Risk
 
-## 下一动作 / 唯一高价值问题
+## Next Action / Single Highest-Value Question
 ```
 
 ## 2. Gate Review
@@ -84,16 +84,16 @@ current_gate:
 
 ## 5. Research State
 
-详见 `assets/research-state-template.md`。
+See `assets/research-state-template.md` for details.
 
 ## 6. Literature Matrix
 
-详见 `assets/literature-matrix.csv`。
+See `assets/literature-matrix.csv` for details.
 
 ## 7. Question Ledger
 
-问题必须记录“为何重要”和“答案改变了什么”，见 `assets/question-ledger.csv`。
+Each question must record “why it matters” and “what the answer changes”; see `assets/question-ledger.csv`.
 
 ## 8. Decision Log
 
-每次方向升级、降级、淘汰或转向都必须记录日期、证据和影响，见 `assets/decision-log-template.md`。
+Each upgrade, downgrade, elimination, or pivot of a direction must record the date, evidence, and impact; see `assets/decision-log-template.md`.

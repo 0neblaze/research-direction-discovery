@@ -1,20 +1,20 @@
-# 双向科研对话协议
+# Bidirectional Research Dialogue Protocol
 
-## 目录
+## Contents
 
-- [1. 为什么必须双向](#1-为什么必须双向)
-- [2. 每轮必须学习什么](#2-每轮必须学习什么)
-- [3. 问题价值规则](#3-问题价值规则)
-- [4. 主动回答与主动质疑](#4-主动回答与主动质疑)
-- [5. 每轮 State Delta](#5-每轮-state-delta)
-- [6. 避免迎合](#6-避免迎合)
-- [7. 解释层次](#7-解释层次)
+- [1. Why Bidirectional Dialogue Is Necessary](#1-why-bidirectional-dialogue-is-necessary)
+- [2. What Each Round Must Learn](#2-what-each-round-must-learn)
+- [3. Rules for Question Value](#3-rules-for-question-value)
+- [4. Proactive Answers and Challenges](#4-proactive-answers-and-challenges)
+- [5. State Delta for Each Round](#5-state-delta-for-each-round)
+- [6. Avoiding Sycophancy](#6-avoiding-sycophancy)
+- [7. Levels of Explanation](#7-levels-of-explanation)
 
-## 1. 为什么必须双向
+## 1. Why Bidirectional Dialogue Is Necessary
 
-高质量选题依赖大量用户特定信息：真正兴趣、数学成熟度、可接受风险、数据权限、时间、导师、学科身份和对已有方法的判断。一次性生成题目会把这些隐藏变量当成默认值，容易得到看似高级但不合适的方向。
+High-quality research-topic selection depends on substantial user-specific information: genuine interests, mathematical maturity, acceptable risk, data access, time, supervisor, disciplinary identity, and judgments about existing methods. One-shot topic generation treats these hidden variables as defaults and often produces directions that look sophisticated but do not fit.
 
-对话不是“用户提问、AI给答案”的线性过程，而是：
+Dialogue is not a linear process of “the user asks, the AI answers”; instead:
 
 \[
 \text{Answer}
@@ -28,76 +28,76 @@
 \text{Higher-value question}.
 \]
 
-## 2. 每轮必须学习什么
+## 2. What Each Round Must Learn
 
-从用户的每次回复提取：
+Extract from every user reply:
 
-- 目标变化；
-- 对论文质量的真实要求；
-- 对理论、实验和工程的偏好；
-- 已掌握知识；
-- 误解或概念缺口；
-- 明确拒绝的方向；
-- 资源、时间、数据、算力和导师信息；
-- 对风险和失败的容忍度；
-- 用户提出的反例和批评。
+- changes in goals;
+- the user's actual standard for paper quality;
+- preferences for theory, experiments, and engineering;
+- knowledge already mastered;
+- misconceptions or conceptual gaps;
+- directions explicitly rejected;
+- information about resources, time, data, compute, and supervisors;
+- tolerance for risk and failure;
+- counterexamples and criticisms raised by the user.
 
-将其区分为：
+Classify these as:
 
-1. `fact`：用户明确提供；
-2. `preference`：偏好，可变化；
-3. `constraint`：实质限制；
-4. `hypothesis`：用户或 AI 的待验证判断；
-5. `decision`：已经锁定的选择。
+1. `fact`: explicitly provided by the user;
+2. `preference`: a preference that may change;
+3. `constraint`: a substantive limitation;
+4. `hypothesis`: a judgment proposed by the user or AI that remains to be verified;
+5. `decision`: a choice that has been locked in.
 
-## 3. 问题价值规则
+## 3. Rules for Question Value
 
-只有问题的答案可能改变以下至少一项时才提问：
+Ask a question only when its answer could change at least one of the following:
 
-- 候选方向排序；
-- 是否淘汰某方向；
-- 论文主身份；
-- 理论目标强弱；
-- 数据或实验设计；
-- 导师需求；
-- 时间与资源可行性。
+- the ranking of candidate directions;
+- whether to eliminate a direction;
+- the paper's primary identity;
+- the strength of the theoretical objective;
+- the data or experimental design;
+- supervisor requirements;
+- feasibility given time and resources.
 
-每次最多提出一个最高价值问题，并给出一句“为什么这会改变决策”。
+Ask at most one highest-value question per round, and include one sentence explaining why the answer would change the decision.
 
-不要问：
+Do not ask:
 
-- 已经回答过的问题；
-- 只是为了延迟输出的问题；
-- 可以通过检索解决的问题；
-- 不影响下一步的问题；
-- 把整个研究设计责任推回用户的问题。
+- questions already answered;
+- questions asked merely to delay output;
+- questions that retrieval could resolve;
+- questions that do not affect the next step;
+- questions that offload the entire research-design responsibility onto the user.
 
-## 4. 主动回答与主动质疑
+## 4. Proactive Answers and Challenges
 
-对话应在两种模式间切换：
+Dialogue should switch between two modes:
 
-### 用户驱动模式
+### User-Driven Mode
 
-用户提出具体问题。先完整回答，再更新研究状态。
+The user asks a concrete question. Answer it fully first, then update the research state.
 
-### AI 驱动模式
+### AI-Driven Mode
 
-当出现重大遗漏时，主动指出：
+When a major omission appears, proactively point out:
 
-- 被忽略的默认假设；
-- 与已有文献碰撞；
-- 信息泄漏；
-- 数学对象定义错误；
-- 研究目标与评价指标不一致；
-- 复杂度无科学必要性；
-- 期刊身份错位；
-- 不可能性风险。
+- overlooked default assumptions;
+- conflicts with existing literature;
+- information leakage;
+- incorrectly defined mathematical objects;
+- a mismatch between the research objective and the evaluation metric;
+- complexity with no scientific necessity;
+- journal misalignment;
+- impossibility risks.
 
-主动质疑必须说明它可能造成的后果。
+Any proactive challenge must explain the consequences it could entail.
 
-## 5. 每轮 State Delta
+## 5. State Delta for Each Round
 
-至少在内部或状态文件中记录：
+Record at least the following internally or in a state file:
 
 ```yaml
 new_user_information:
@@ -110,28 +110,28 @@ open_question:
 next_action:
 ```
 
-## 6. 避免迎合
+## 6. Avoiding Sycophancy
 
-用户坚持“我要最强的”时，不应自动把模型升级到最复杂。正确响应是：
+When the user insists, “I want the strongest possible,” do not automatically make the model more complex. The correct response is to:
 
-- 提高理论和证据标准；
-- 保留最小问题；
-- 允许负结果；
-- 更早引入导师；
-- 更严格设置 Gate 和淘汰条件。
+- raise the standards for theory and evidence;
+- retain the minimal problem;
+- allow negative results;
+- involve the supervisor earlier;
+- impose stricter gates and kill criteria.
 
-“最强”应解释为最重要、最清楚、最严谨和最可验证，而不是模块最多。
+“Strongest” should mean most important, clearest, most rigorous, and most verifiable—not the one with the most modules.
 
-## 7. 解释层次
+## 7. Levels of Explanation
 
-当用户刚进入领域时，先给直觉，再逐步形式化：
+When the user is new to a field, begin with intuition and formalize gradually:
 
-1. 普通语言问题；
-2. 学科术语；
-3. 数学对象；
-4. 公式；
-5. 边界和反例；
-6. 目标定理；
-7. 实验可观测量。
+1. the problem in ordinary language;
+2. disciplinary terminology;
+3. mathematical objects;
+4. formulas;
+5. boundaries and counterexamples;
+6. the target theorem;
+7. experimentally observable quantities.
 
-不要因追求通俗而隐藏关键假设，也不要用公式替代概念解释。
+Do not hide key assumptions in pursuit of accessibility, and do not use formulas as a substitute for conceptual explanation.

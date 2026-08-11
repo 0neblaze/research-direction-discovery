@@ -1,6 +1,6 @@
-# 详细工作流与 Gate
+# Detailed Workflow and Gates
 
-## 目录
+## Contents
 
 - [Gate 0 — Project Charter](#gate-0--project-charter)
 - [Gate 1 — Field and Problem Map](#gate-1--field-and-problem-map)
@@ -16,168 +16,168 @@
 
 ## Gate 0 — Project Charter
 
-### 输入
+### Inputs
 
-宽泛兴趣、用户背景、目标、资源与限制。
+Broad interests, user background, goals, resources, and constraints.
 
-### 交付物
+### Deliverables
 
-- 项目一句话；
-- 目标论文身份；
-- 质量标准；
-- 非目标；
-- 用户约束；
-- 候选导师类型；
-- 初始风险。
+- One-sentence project description;
+- Target paper identity;
+- Quality standard;
+- Non-goals;
+- User constraints;
+- Potential advisor profiles;
+- Initial risks.
 
-### 通过标准
+### Pass Criteria
 
-问题范围足以检索，又没有被具体技术过早锁死。
+The problem scope is broad enough for literature retrieval without being prematurely locked to a specific technique.
 
 ## Gate 1 — Field and Problem Map
 
-### 任务
+### Task
 
-建立对象、失败模式、方法、证据环境、应用五维地图。
+Build a five-dimensional map covering objects, failure modes, methods, evidence environments, and applications.
 
-### 交付物
+### Deliverables
 
-- 领域树；
-- 10–20 个默认假设；
-- 5–10 个已知失败模式；
-- 3–7 个候选方向。
+- Domain tree;
+- 10–20 default assumptions;
+- 5–10 known failure modes;
+- 3–7 candidate directions.
 
-### 失败信号
+### Failure Signal
 
-候选只是在同一模型上换算法。
+Candidates differ only by swapping algorithms on the same model.
 
 ## Gate 2 — Candidate Shortlist
 
-### 任务
+### Task
 
-对候选方向评分并做 Pareto 比较。
+Score candidate directions and compare them on the Pareto frontier.
 
-### 交付物
+### Deliverables
 
-- 候选矩阵；
-- 每项一句 contribution；
-- 主要风险；
-- 最小验证任务。
+- Candidate matrix;
+- One-sentence contribution for each candidate;
+- Main risks;
+- Minimal validation task.
 
-### 通过标准
+### Pass Criteria
 
-至少 2 个候选在 novelty、importance 和 feasibility 上不是被另一项完全支配。
+At least two candidates are not completely dominated by another on novelty, importance, and feasibility.
 
 ## Gate 3 — Literature Map
 
-### 任务
+### Task
 
-获取 seminal、recent、closest、contradictory、impossibility 文献。
+Retrieve seminal and recent work, the closest competing work, contradictory findings, and impossibility results.
 
-### 交付物
+### Deliverables
 
-- 文献矩阵；
-- 术语表；
-- 引用网络；
-- 最近竞争者清单；
-- 初步 Green/Amber/Red。
+- Literature matrix;
+- Glossary;
+- Citation network;
+- List of recent competitors;
+- Preliminary Green/Amber/Red assessment.
 
-### 通过标准
+### Pass Criteria
 
-能够准确解释最近工作做了什么，而不是只列标题。
+Be able to explain accurately what the most recent work does, rather than merely listing titles.
 
 ## Gate 4 — Formal Research Question
 
-### 交付物
+### Deliverables
 
-- `[D]` 对象；
-- `[A]` 假设；
-- `[K]` 已有结果；
-- `[T]` 目标结果；
-- baseline；
-- 可观察评价；
-- 反例与边界；
-- 失败条件。
+- `[D]` Object;
+- `[A]` Assumptions;
+- `[K]` Known results;
+- `[T]` Target result;
+- Baseline;
+- Observable evaluation;
+- Counterexamples and boundaries;
+- Failure conditions.
 
-### 通过标准
+### Pass Criteria
 
-问题可被证明、反驳或实验否证。
+The question can be proved, refuted, or experimentally falsified.
 
 ## Gate 5 — Three-round Novelty Audit
 
-### 交付物
+### Deliverables
 
-- 组件碰撞表；
-- 精确主张碰撞表；
-- 边界／不可能性地图；
-- 剩余 gap；
-- `GO / AMBER / RED / PIVOT`。
+- Component-collision table;
+- Exact-claim-collision table;
+- Boundary/impossibility map;
+- Remaining gap;
+- `GO / AMBER / RED / PIVOT`.
 
-### 通过标准
+### Pass Criteria
 
-剩余 gap 对科学结论有影响，而不是实现细节。
+The remaining gap affects a scientific conclusion rather than an implementation detail.
 
 ## Gate 6 — Feasibility Audit
 
-### 任务
+### Task
 
-- 最近方法复现；
-- 最小模型；
-- 最小反例；
-- 候选引理；
-- 数据、算力、导师审计。
+- Reproduce recent methods;
+- Build a minimal model;
+- Construct a minimal counterexample;
+- Formulate a candidate lemma;
+- Audit data, compute, and advisors.
 
-### 通过标准
+### Pass Criteria
 
-至少观察或证明一个非平凡现象，且有下一步可验证任务。
+Observe or prove at least one nontrivial phenomenon, with a next verifiable task.
 
 ## Gate 7 — Direction Lock
 
-### 交付物
+### Deliverables
 
-- 最终 Research Question；
-- 主贡献；
-- 备用 Pivot；
-- 边界；
-- Kill conditions；
-- 第一阶段任务。
+- Final Research Question;
+- Main contribution;
+- Fallback Pivot;
+- Boundaries;
+- Kill conditions;
+- First-phase task.
 
-### 通过标准
+### Pass Criteria
 
-研究叙事只能有一个中心句。
+The research narrative must have exactly one central sentence.
 
 ## Gate 8 — Research Prospectus
 
-### 交付物
+### Deliverables
 
-- 2–5 页 prospectus；
-- 文献与 gap；
-- 模型；
-- 候选结果；
-- 最小实验；
-- 时间表；
-- 导师需求；
-- 数据与工程计划。
+- 2–5-page prospectus;
+- Literature and gap;
+- Model;
+- Candidate results;
+- Minimal experiment;
+- Timeline;
+- Advisor requirements;
+- Data and engineering plan.
 
 ## Gate 9 — Execution Freeze
 
-在正式测试前冻结：
+Freeze the following before formal testing:
 
-- 问题；
-- 方法族；
-- 指标；
-- 基线；
-- 数据切分；
-- 费用或误差模型；
-- 改动规则。
+- Problem;
+- Method family;
+- Metrics;
+- Baselines;
+- Data split;
+- Cost or error model;
+- Change rules.
 
 ## Gate 10 — Manuscript Red Team
 
-### 检查
+### Checks
 
-- novelty 是否仍成立；
-- 定理与代码是否一致；
-- 所有主张是否有证据；
-- 负结果是否披露；
-- 期刊身份是否匹配；
-- 是否有可复现清单。
+- Whether novelty still holds;
+- Whether the theorem and code agree;
+- Whether all claims have evidence;
+- Whether negative results are disclosed;
+- Whether the journal identity matches;
+- Whether a reproducibility checklist is present.

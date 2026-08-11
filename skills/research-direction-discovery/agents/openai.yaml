@@ -1,4 +1,4 @@
 interface:
-  display_name: "科研方向发现与审计"
-  short_description: "通过系统检索、数学形式化与阶段门槛收窄高价值科研方向"
-  default_prompt: "使用 $research-direction-discovery 从宽泛兴趣出发，审计并收窄一个可验证、可实施的科研方向。"
+  display_name: "Research Direction Discovery"
+  short_description: "Audit and narrow high-value research directions"
+  default_prompt: "Use $research-direction-discovery to turn a broad interest into a precise, auditable, and feasible research direction."

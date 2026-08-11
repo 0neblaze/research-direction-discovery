@@ -1,60 +1,60 @@
-# 案例：从“想学量化”到精确统计—优化研究问题
+# Case Study: From “Wanting to Learn Quantitative Finance” to a Precise Statistical–Optimization Research Question
 
-本案例说明 Skill 的探索逻辑，不代表该方向最终一定成功。
+This case study illustrates the Skill's exploration logic; it does not imply that the direction will ultimately succeed.
 
-## 目录
+## Contents
 
-- [1. 起点：工程兴趣](#1-起点工程兴趣)
-- [2. 从策略论文转向验证问题](#2-从策略论文转向验证问题)
-- [3. 文献反向塑造问题](#3-文献反向塑造问题)
-- [4. 初始宽泛候选](#4-初始宽泛候选)
-- [5. 第一轮收窄](#5-第一轮收窄)
-- [6. 第二轮抽象升级](#6-第二轮抽象升级)
-- [7. 精确候选方向](#7-精确候选方向)
-- [8. 新的淘汰条件](#8-新的淘汰条件)
-- [9. 过程方法论](#9-过程方法论)
+- [1. Starting Point: Engineering Interests](#1-starting-point-engineering-interests)
+- [2. From Strategy Papers to Validation Questions](#2-from-strategy-papers-to-validation-questions)
+- [3. How the Literature Reframed the Question](#3-how-the-literature-reframed-the-question)
+- [4. Initial Broad Candidate Direction](#4-initial-broad-candidate-direction)
+- [5. First Narrowing](#5-first-narrowing)
+- [6. Second Round: Raising the Level of Abstraction](#6-second-round-raising-the-level-of-abstraction)
+- [7. Precise Candidate Direction](#7-precise-candidate-direction)
+- [8. New Elimination Criteria](#8-new-elimination-criteria)
+- [9. Process Methodology](#9-process-methodology)
 
-## 1. 起点：工程兴趣
+## 1. Starting Point: Engineering Interests
 
-最初问题是如何在 Mac 上部署量化研究环境。首先澄清：
-
-```text
-数据 → 研究 → 回测 → 风险 → 模拟交易
-```
-
-并区分 Python 技术栈与成熟框架，如 LEAN、Qlib、VeighNa、VectorBT。
-
-### 学到的用户约束
-
-- 不准备真实交易；
-- 希望用模拟交易检验策略；
-- 目标逐渐转向论文，而非盈利。
-
-这一步把应用目标从 execution（执行）转为 research validation（研究验证）。
-
-## 2. 从策略论文转向验证问题
-
-发现：
-
-> “设计策略并回测赚钱”通常不足以构成优质论文。
-
-于是候选问题转向：
-
-- backtest overfitting；
-- regime shift；
-- robust portfolio optimization；
-- decision-focused learning。
-
-关键抽象升级：
+The initial question was how to deploy a quantitative-research environment on a Mac. We first clarified:
 
 ```text
-哪个策略赚钱？
-→ 哪种验证方法会错误地把噪声当成有效策略？
+Data → Research → Backtesting → Risk → Paper Trading
 ```
 
-## 3. 文献反向塑造问题
+and distinguished the Python technology stack from mature frameworks such as LEAN, Qlib, VeighNa, and VectorBT.
 
-检索近期 Q1/Q2 论文后，学习高水平论文常见思维：攻击流程中的默认箭头，例如：
+### User Constraints Identified
+
+- No intention to trade with real capital;
+- Wants to test strategies through paper trading;
+- The goal gradually shifted toward writing a paper rather than pursuing profitability.
+
+This step shifted the application objective from execution to research validation.
+
+## 2. From Strategy Papers to Validation Questions
+
+It became clear that:
+
+> “Designing a strategy and making money in backtests” is generally insufficient for a high-quality paper.
+
+The candidate questions therefore shifted toward:
+
+- backtest overfitting;
+- regime shift;
+- robust portfolio optimization;
+- decision-focused learning.
+
+Key abstraction upgrade:
+
+```text
+Which strategy makes money?
+→ Which validation method may incorrectly mistake noise for a valid strategy?
+```
+
+## 3. How the Literature Reframed the Question
+
+After reviewing recent Q1/Q2 papers, we learned a common mode of reasoning in high-quality research: challenge the default arrows embedded in the workflow, for example:
 
 \[
 \text{Better prediction}
@@ -73,11 +73,11 @@
 = P_{\mathrm{true}}?
 \]
 
-这一步把“找高级算法”改为“找隐藏假设与失败机制”。
+This shifted the task from “searching for sophisticated algorithms” to “identifying hidden assumptions and failure mechanisms.”
 
-## 4. 初始宽泛候选
+## 4. Initial Broad Candidate Direction
 
-曾提出：
+An initial broad candidate was:
 
 ```text
 Backtest validation
@@ -87,43 +87,43 @@ Backtest validation
 + prospective paper trading
 ```
 
-但第一轮 Novelty Audit 发现多个组件与组合已被已有工作覆盖。
+However, the first Novelty Audit found that multiple components and their combination had already been covered by prior work.
 
-### 淘汰结论
+### Elimination Conclusions
 
-- HMM + Wasserstein DRO：已有；
-- regime-specific ambiguity sets：已有；
-- transition uncertainty：已有；
-- 多期 + robust CVaR：已有；
-- context-dependent radius：近期工作高度覆盖。
+- HMM + Wasserstein DRO: already studied;
+- regime-specific ambiguity sets: already studied;
+- transition uncertainty: already studied;
+- multi-period + robust CVaR: already studied;
+- context-dependent radius: extensively covered by recent work.
 
-说明“技术组合”不能承担创新。
+This demonstrates that a technical combination cannot by itself carry a claim of novelty.
 
-## 5. 第一轮收窄
+## 5. First Narrowing
 
-剩余裂缝：现有理论常在 observed/accurately decoded regimes（已观察或准确解码状态）下建立，而现实状态是 latent（潜在）的。
+The residual gap was that existing theory is often developed under observed or accurately decoded regimes, whereas real-world states are latent.
 
-候选问题变为：
+The candidate question became:
 
-> 如何把隐藏状态估计误差、转移误差和状态内分布误差纳入 predictive Wasserstein set？
+> How can hidden-state estimation error, transition error, and within-state distributional error be incorporated into a predictive Wasserstein set?
 
-但第二轮审计指出：若只是把 HMM 参数置信集推送到预测分布空间，可能是现有结果的直接组合。
+However, the second-round audit pointed out that if one merely propagates an HMM parameter confidence set into predictive-distribution space, the result may be a direct combination of existing results.
 
-## 6. 第二轮抽象升级
+## 6. Second Round: Raising the Level of Abstraction
 
-关键概念纠正：
+Key conceptual corrections:
 
-- state uncertainty（状态随机性）不等于 epistemic distribution uncertainty（认知分布不确定性）；
-- 高 posterior entropy 不必扩大 Wasserstein 半径；
-- 投资组合不需要真实状态标签，而需要下一期 predictive law（预测分布）。
+- state uncertainty does not equal epistemic distribution uncertainty;
+- high posterior entropy need not enlarge the Wasserstein radius;
+- a portfolio does not require true state labels, but rather the next-period predictive law.
 
-因此研究对象从：
+Accordingly, the object of study shifted from:
 
 \[
 \widehat S_t \stackrel{?}{=} S_t
 \]
 
-转为：
+to:
 
 \[
 Q_{t+1\mid t}^{\star}
@@ -131,44 +131,44 @@ Q_{t+1\mid t}^{\star}
 \mathcal L(X_{t+1}\mid\mathcal F_t).
 \]
 
-## 7. 精确候选方向
+## 7. Precise Candidate Direction
 
-最终候选：
+The final candidate was:
 
-> 对单条潜在状态时间序列的下一期预测分布，构造 label-invariant（标签不变）、predictive-identifiability-adaptive（预测可识别性自适应）、non-vacuous（非真空）且具有统计覆盖保证的 Wasserstein 集合，并用于分布鲁棒决策。
+> For the one-step-ahead predictive distribution of a single time series with latent states, construct a label-invariant, predictive-identifiability-adaptive, non-vacuous Wasserstein set with statistical coverage guarantees, and use it for distributionally robust decision-making.
 
-核心直觉：
+Core intuition:
 
 \[
-\text{参数难识别}
+\text{Parameter non-identifiability}
 \not\Rightarrow
-\text{预测分布难识别}.
+\text{Non-identifiability of the predictive distribution}.
 \]
 
-当两个状态趋于合并时，完整 HMM 参数可能非正则，但预测分布可能稳定。置信集应适应预测难度，而不是参数坐标难度。
+When two states approach merging, the full HMM parameterization may become nonregular, while the predictive distribution can remain stable. The confidence set should adapt to predictive difficulty rather than to the difficulty of parameter coordinates.
 
-## 8. 新的淘汰条件
+## 8. New Elimination Criteria
 
-- 若 honest coverage 与 adaptive diameter 一般不可能，则转向不可能性定理；
-- 若结果只是 HMM filter bound + Wasserstein inequality，则淘汰强理论主张；
-- 若半径在状态合并时爆炸而 pooled predictive law 稳定，则方法失败；
-- 若简单 global model 同时更小、更准，则自适应方法没有价值；
-- 若只能在状态完全可识别时成立，则未解决核心问题。
+- If honest coverage and adaptive diameter are generally impossible, pivot to an impossibility theorem;
+- if the result is merely an HMM filter bound + Wasserstein inequality, discard strong theoretical claims;
+- if the radius explodes when states merge while the pooled predictive law remains stable, the method fails;
+- if a simple global model is simultaneously smaller and more accurate, the adaptive method has no value;
+- if validity holds only when states are fully identifiable, the core problem remains unsolved.
 
-## 9. 过程方法论
+## 9. Process Methodology
 
-此案例体现的通用模式：
+This case study illustrates the following general pattern:
 
 ```text
-工程问题
-→ 明确真实目标
-→ 阅读高质量论文学习问题构造方式
-→ 生成多个候选
-→ 用文献淘汰组合创新
-→ 重新定义研究对象
-→ 检查边界与不可能性
-→ 形成最小可证明问题
-→ 设置 Gate、导师和长期计划
+Engineering problem
+→ Clarify the actual objective
+→ Read high-quality papers to learn how research questions are constructed
+→ Generate multiple candidates
+→ Use the literature to rule out novelty claims based solely on technical combinations
+→ Redefine the object of study
+→ Check boundary cases and impossibility
+→ Formulate the smallest provable problem
+→ Set Gates, identify advisors, and establish a long-term plan
 ```
 
-最重要的不是最终题目，而是每轮根据用户回答、文献证据和数学反例主动降低错误主张、提高问题精度。
+The most important outcome is not the final topic itself, but the process of systematically reducing unsupported claims and sharpening the question at each round in response to the user's answers, evidence from the literature, and mathematical counterexamples.

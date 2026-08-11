@@ -1,44 +1,44 @@
-# 信息检索与证据协议
+# Information Retrieval and Evidence Protocol
 
-## 目录
+## Contents
 
-- [1. Source hierarchy（来源层级）](#1-source-hierarchy来源层级)
-- [2. 检索前先拆概念](#2-检索前先拆概念)
-- [3. 五类必查文献](#3-五类必查文献)
-- [4. Snowballing（滚雪球）](#4-snowballing滚雪球)
-- [5. 论文阅读表](#5-论文阅读表)
-- [6. PDF 审计](#6-pdf-审计)
-- [7. 期刊分区](#7-期刊分区)
-- [8. Negative search（否定检索）](#8-negative-search否定检索)
-- [9. Novelty 结论边界](#9-novelty-结论边界)
-- [10. Evidence ledger（证据账本）](#10-evidence-ledger证据账本)
+- [1. Source Hierarchy](#1-source-hierarchy)
+- [2. Decompose Concepts Before Searching](#2-decompose-concepts-before-searching)
+- [3. Five Literature Categories to Always Check](#3-five-literature-categories-to-always-check)
+- [4. Snowballing](#4-snowballing)
+- [5. Paper Reading Table](#5-paper-reading-table)
+- [6. PDF Audit](#6-pdf-audit)
+- [7. Journal Quartiles](#7-journal-quartiles)
+- [8. Negative Search](#8-negative-search)
+- [9. Boundaries for Novelty Claims](#9-boundaries-for-novelty-claims)
+- [10. Evidence Ledger](#10-evidence-ledger)
 
-## 1. Source hierarchy（来源层级）
+## 1. Source Hierarchy
 
-按任务优先：
+Prioritize the following by task relevance:
 
-1. 正式期刊论文和会议论文；
-2. 作者或机构正式版本；
-3. 官方预印本；
-4. 官方数据、标准和文档；
-5. 系统综述与高质量综述；
-6. 二手报道仅用于发现线索，不承担关键技术结论。
+1. formal journal and conference papers;
+2. official versions from authors or institutions;
+3. official preprints;
+4. official data, standards, and documentation;
+5. systematic reviews and high-quality reviews;
+6. secondary reporting, used only to discover leads and not to support key technical conclusions.
 
-技术问题尽量使用 primary sources（第一手来源）。
+For technical questions, rely on primary sources whenever possible.
 
-## 2. 检索前先拆概念
+## 2. Decompose Concepts Before Searching
 
-为每个核心概念建立：
+For each core concept, build:
 
-- 精确术语；
-- 历史旧称；
-- 邻近学科术语；
-- 同义表述；
-- 目标对象；
-- 保证类型；
-- 失败或边界关键词。
+- exact terminology;
+- historical names;
+- terms used in adjacent disciplines;
+- synonymous formulations;
+- the target object;
+- the type of guarantee;
+- failure or boundary keywords.
 
-示例框架：
+Example template:
 
 ```text
 [target object]
@@ -48,101 +48,101 @@ AND [setting]
 AND [boundary / failure]
 ```
 
-## 3. 五类必查文献
+## 3. Five Literature Categories to Always Check
 
-1. **Seminal**：问题从哪里来；
-2. **Recent**：最近 3–6 年进展；
-3. **Closest**：与目标对象、定理和设置最接近；
-4. **Contradictory**：结论相反、复现失败或方法受批评；
-5. **Boundary / impossibility**：下界、不可识别、非正则和不可能性。
+1. **Seminal**: where the problem originated;
+2. **Recent**: developments from the past 3–6 years;
+3. **Closest**: work closest to the target object, theorem, and setting;
+4. **Contradictory**: opposing conclusions, failed replications, or criticized methods;
+5. **Boundary / Impossibility**: lower bounds, non-identifiability, non-regularity, and impossibility results.
 
-## 4. Snowballing（滚雪球）
+## 4. Snowballing
 
-对最接近论文执行：
+For the closest papers, perform:
 
-- backward search：参考文献；
-- forward search：后续引用；
-- author search：作者后续工作；
-- terminology search：论文使用的新术语；
-- theorem search：定理名称和保证类型；
-- appendix search：限制、证明和失败场景。
+- backward search: references;
+- forward search: subsequent citations;
+- author search: the authors' later work;
+- terminology search: new terms introduced by the paper;
+- theorem search: theorem names and types of guarantees;
+- appendix search: restrictions, proofs, and failure scenarios.
 
-## 5. 论文阅读表
+## 5. Paper Reading Table
 
-每篇至少提取：
+For each paper, extract at least:
 
-| 字段 | 要求 |
+| Field | Requirement |
 |---|---|
-| Citation | 作者、年份、版本、状态 |
-| Problem | 精确问题 |
-| Target | 估计或优化对象 |
-| Assumptions | 核心假设 |
-| Method | 方法，不只模型名称 |
-| Guarantee | 定理、覆盖、收敛、遗憾或无 |
-| Data | 数据来源、时间、频率 |
-| Evaluation | 基线与指标 |
-| Limitations | 作者承认与审计发现 |
-| Exact overlap | 与候选方向的重合 |
-| Residual gap | 剩余缺口 |
-| Kill risk | 是否淘汰某项主张 |
+| Citation | Authors, year, version, status |
+| Problem | Exact problem |
+| Target | Estimand or optimization target |
+| Assumptions | Core assumptions |
+| Method | Method, not merely the model name |
+| Guarantee | Theorem, coverage, convergence, regret, or none |
+| Data | Data source, time span, and frequency |
+| Evaluation | Baselines and metrics |
+| Limitations | Limitations acknowledged by the authors and found in the audit |
+| Exact overlap | Overlap with the candidate direction |
+| Residual gap | Remaining gap |
+| Kill risk | Whether it eliminates any claim |
 
-## 6. PDF 审计
+## 6. PDF Audit
 
-不能只读摘要。至少检查：
+Do not read only the abstract. At minimum, inspect:
 
-- 定义和符号；
-- 主要定理的完整假设；
-- 证明依赖的已有结果；
-- 附录中的限制；
-- 表格和图是否支持正文结论；
-- 数据切分与未来信息；
-- 代码或补充材料；
-- “future work” 是否真的未被后续论文解决。
+- definitions and notation;
+- the complete assumptions of the main theorems;
+- prior results on which the proofs rely;
+- limitations in the appendix;
+- whether tables and figures support the conclusions in the main text;
+- data splits and future-information leakage;
+- code or supplementary materials;
+- whether “future work” has actually been addressed by later papers.
 
-## 7. 期刊分区
+## 7. Journal Quartiles
 
-Q1/Q2 判断必须：
+Any Q1/Q2 assessment must specify:
 
-- 明确年份；
-- 明确 JCR、SJR/Scopus 或中科院口径；
-- 明确学科分类；
-- 不把某一口径永久化；
-- 不以分区替代论文质量分析。
+- the year;
+- the classification framework: JCR, SJR/Scopus, or the Chinese Academy of Sciences;
+- the subject category;
+- do not treat a single classification as permanent;
+- do not substitute journal quartile for paper-quality analysis.
 
-## 8. Negative search（否定检索）
+## 8. Negative Search
 
-主动使用：
+Actively use:
 
-- failure；
-- limitation；
-- impossibility；
-- lower bound；
-- non-identifiability；
-- weak identification；
-- singularity；
-- counterexample；
-- no free lunch；
-- replication；
-- data leakage；
-- overfitting；
-- invalid bootstrap；
-- non-uniformity。
+- failure;
+- limitation;
+- impossibility;
+- lower bound;
+- non-identifiability;
+- weak identification;
+- singularity;
+- counterexample;
+- no free lunch;
+- replication;
+- data leakage;
+- overfitting;
+- invalid bootstrap;
+- non-uniformity.
 
-## 9. Novelty 结论边界
+## 9. Boundaries for Novelty Claims
 
-允许说：
+Permissible wording:
 
-> 在已检索的数据库、关键词、时间范围与文献链中，尚未发现同时满足 X、Y、Z 的直接工作。
+> Within the databases, keywords, time range, and literature chains searched, no direct work was found that simultaneously satisfies X, Y, and Z.
 
-不允许说：
+Do not write:
 
-> 全球首次、从来没人做过。
+> This is the first work worldwide; no one has ever done it.
 
-除非存在可验证的正式证据，而一般情况下不存在这种证明。
+Such a claim is permissible only if verifiable formal evidence exists—and in general, no such proof exists.
 
-## 10. Evidence ledger（证据账本）
+## 10. Evidence Ledger
 
-每个重要主张记录：
+Record every important claim:
 
 ```text
 claim_id
@@ -155,4 +155,4 @@ scope
 caveat
 ```
 
-检索失败也要记录检索式与不足，避免把“没找到”误写成“没有”。
+Search failures must also record the query and its deficiencies, so that “not found” is not miswritten as “does not exist.”

@@ -1,57 +1,57 @@
-# 创新性、可行性、淘汰与转向
+# Novelty, Feasibility, Kill Criteria, and Pivots
 
-## 目录
+## Contents
 
-- [1. 三轮 Novelty Audit](#1-三轮-novelty-audit)
-- [2. 创新评级](#2-创新评级)
-- [3. 候选方向评分](#3-候选方向评分)
-- [4. 通用淘汰条件](#4-通用淘汰条件)
-- [5. Gate 判定](#5-gate-判定)
-- [6. 合理 Pivot](#6-合理-pivot)
-- [7. Stop-loss（研究止损）](#7-stop-loss研究止损)
+- [1. Three-round Novelty Audit](#1-three-round-novelty-audit)
+- [2. Novelty Rating](#2-novelty-rating)
+- [3. Candidate Direction Scoring](#3-candidate-direction-scoring)
+- [4. General Kill Criteria](#4-general-kill-criteria)
+- [5. Gate Decisions](#5-gate-decisions)
+- [6. Sound Pivots](#6-sound-pivots)
+- [7. Stop-Loss (Research Stop-Loss)](#7-stop-loss-research-stop-loss)
 
-## 1. 三轮 Novelty Audit
+## 1. Three-round Novelty Audit
 
-### Round 1 — Component collision（组件碰撞）
+### Round 1 — Component Collision
 
-检查核心对象、方法、应用是否已经被直接组合。结果若已覆盖，不能再以“首次组合”为贡献。
+Check whether the core object, method, and application have already been combined directly. If that combination is already covered, it cannot be claimed as a contribution merely because it is a “first combination.”
 
-### Round 2 — Claim collision（主张碰撞）
+### Round 2 — Claim Collision
 
-比较：
+Compare:
 
-- 同一 target；
-- 同一数据结构；
-- 同一保证；
-- 同一边界；
-- 同一决策后果；
-- 同一实验机制。
+- The same target;
+- The same data structure;
+- The same guarantee;
+- The same boundary;
+- The same decision consequence;
+- The same experimental mechanism.
 
-只换数据、solver、模型架构或术语通常不够。
+Merely changing the data, solver, model architecture, or terminology is usually insufficient.
 
-### Round 3 — Boundary and impossibility（边界与不可能性）
+### Round 3 — Boundary and Impossibility
 
-查找：
+Look for:
 
-- minimax lower bound；
-- non-identifiability；
-- singular model；
-- impossibility of honest adaptation；
-- no-free-lunch；
-- invalid inference under dependence；
-- model-selection uncertainty。
+- Minimax lower bound;
+- Non-identifiability;
+- Singular model;
+- Impossibility of honest adaptation;
+- No-free-lunch;
+- Invalid inference under dependence;
+- Model-selection uncertainty.
 
-## 2. 创新评级
+## 2. Novelty Rating
 
-- `Green`：未发现直接重合；差异对应重要主张；有证明或实验路线。
-- `Amber`：可能有缺口，但与已有框架高度接近或理论尚不清楚。
-- `Red`：核心主张已覆盖、只剩工程差异，或一般不可能且无有价值转向。
+- `Green`: No direct overlap was found; the difference corresponds to an important claim; and a proof or experimental route exists.
+- `Amber`: A gap may exist, but the proposal is highly similar to an existing framework or its theory remains unclear.
+- `Red`: The core claim is already covered, only engineering differences remain, or the result is generally impossible with no valuable pivot.
 
-## 3. 候选方向评分
+## 3. Candidate Direction Scoring
 
-推荐默认权重，可按学科调整：
+Recommended default weights; adjust them by discipline as needed:
 
-| 维度 | 权重 |
+| Dimension | Weight |
 |---|---:|
 | Scientific importance | 15 |
 | Exact novelty | 20 |
@@ -64,73 +64,73 @@
 | Reproducibility | 5 |
 | Journal fit | 5 |
 
-总分只用于整理。最终选择使用 Pareto frontier，防止一个维度掩盖致命弱点。
+Use the total score only for organization. Make the final selection using the Pareto frontier so that one dimension cannot mask a fatal weakness.
 
-## 4. 通用淘汰条件
+## 4. General Kill Criteria
 
 ### Problem-level
 
-- 问题不重要，或只有非常狭窄的工具意义；
-- 评价指标无法代表真正目标；
-- 问题不可证伪；
-- 结果无论如何都能被解释为成功。
+- The problem is unimportant or has only a very narrow tooling value;
+- The evaluation metric does not represent the actual objective;
+- The problem is unfalsifiable;
+- Any outcome can be interpreted as success.
 
 ### Novelty-level
 
-- 只是 A+B+C；
-- 最近工作已给出相同结论；
-- 只换数据集或模型名称；
-- 依赖未证实的“没人做过”。
+- It is merely A+B+C;
+- Recent work has already established the same conclusion;
+- Only the dataset or model name changes;
+- It relies on the unverified claim that “no one has done it.”
 
 ### Theory-level
 
-- 结论仅在无法观察或无法校准的假设下成立；
-- 界在实际样本下真空；
-- 需要目标量严格远离最有意义的边界；
-- 主定理是平凡集合包含或现成结果直接拼接；
-- 理论对象与代码实现不同。
+- The conclusion holds only under assumptions that cannot be observed or calibrated;
+- The bound is vacuous at realistic sample sizes;
+- The target quantity must remain strictly separated from the most meaningful boundary;
+- The main theorem is a trivial set inclusion or a direct concatenation of existing results;
+- The theoretical object differs from the code implementation.
 
 ### Evidence-level
 
-- 只在训练集或反复查看的测试集有效；
-- 弱 baseline；
-- 结果依赖极少参数或随机种子；
-- 缺失数据、幸存者偏差或未来信息；
-- 只有单个性能指标提升。
+- It works only on the training set or on a test set inspected repeatedly;
+- Baselines are weak;
+- Results depend on very few parameter settings or random seeds;
+- Missing data, survivorship bias, or look-ahead information is present;
+- Only a single performance metric improves.
 
 ### Feasibility-level
 
-- 数据、设备、时间或导师缺口无法补足；
-- 第一项可验证结果需要过长前置工作；
-- 复现核心 baseline 已不可行；
-- 计算规模来自不必要复杂度。
+- Gaps in data, equipment, time, or supervision cannot be filled;
+- The first verifiable result requires too much preparatory work;
+- Reproducing the core baseline is no longer feasible;
+- The computational scale is driven by unnecessary complexity.
 
-## 5. Gate 判定
+## 5. Gate Decisions
 
-- `PASS`：证据足以进入下一阶段；
-- `CONDITIONAL PASS`：可以前进，但必须在限定时间内解决指定风险；
-- `FAIL`：核心主张不可继续；
-- `PIVOT REQUIRED`：原主张失败，但存在有价值转向。
+- `PASS`: Evidence is sufficient to enter the next stage;
+- `CONDITIONAL PASS`: Proceed, but resolve the specified risk within a defined time limit;
+- `FAIL`: The core claim cannot be pursued;
+- `PIVOT REQUIRED`: The original claim has failed, but a valuable pivot exists.
 
-## 6. 合理 Pivot
+## 6. Sound Pivots
 
-1. 正结果 → 不可能性或下界；
-2. 自适应结果 → 固定模型阶数的诚实保证；
-3. 一般理论 → 明确分离条件下的近最优理论；
-4. 理论突破 → 失效机制与严谨应用论文；
-5. 高维模型 → 低维因子或决策感知投影；
-6. 新算法 → 最近方法的系统性欠覆盖或不稳定性研究。
+1. Positive result → an impossibility result or lower bound;
+2. Adaptive result → an honest guarantee at a fixed model order;
+3. General theory → near-optimal theory under explicit separation conditions;
+4. Theoretical breakthrough → a paper on failure mechanisms and rigorous applications;
+5. High-dimensional model → low-dimensional factors or decision-aware projections;
+6. New algorithm → a systematic study of undercoverage or instability in recent methods.
 
-Pivot 必须改变正式主张，不得继续用旧标题包装较弱结果。
+A pivot must change the formal claim; do not continue to package a weaker result under the old title.
 
-## 7. Stop-loss（研究止损）
+## 7. Stop-Loss (Research Stop-Loss)
 
-为高风险问题预先设定：
+Set the following in advance for high-risk problems:
 
-- 文献检索截止 Gate；
-- 最小反例截止 Gate；
-- 复现截止 Gate；
-- 候选引理截止 Gate；
-- 数据可用性截止 Gate。
+- Literature-search cutoff gate;
+- Minimal-counterexample cutoff gate;
+- Reproduction cutoff gate;
+- Candidate-lemma cutoff gate;
+- Data-availability cutoff gate.
 
-超过 Gate 无实质进展时，执行红队审查，而不是无限追加模型。
+If a gate is exceeded without substantive progress, conduct a red-team review instead of adding models indefinitely.

@@ -1,86 +1,263 @@
+<div align="center">
+
 # Research Direction Discovery
 
-一个面向 Codex 的中文科研选题 Skill：通过双向问答、系统文献检索、数学形式化、创新性审计、可行性验证、边界条件和淘汰机制，把宽泛兴趣收窄为可验证、可实施的研究方向。
+**Turn a broad research interest into a precise, auditable, and feasible research direction.**
 
-它优化的是研究问题质量、证据可审计性与执行可行性，不承诺期刊分区或录用结果。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-## 核心能力
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6f42c1)](https://agentskills.io/specification)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](skills/research-direction-discovery/SKILL.md)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-%E2%89%A53.9-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
-- 从宽泛领域生成并比较相互有实质差异的候选方向；
-- 建立最近文献、相反证据和不可能性结果的证据矩阵；
-- 明确数学对象、假设、目标定理、实证主张与反例；
-- 执行三轮 Novelty Audit（创新性审计）和 Feasibility Audit（可行性审计）；
-- 使用 Gate（阶段门槛）、kill condition（淘汰条件）和 Pivot（转向）管理长期研究决策；
-- 初始化并校验可持续维护的研究工作区。
+</div>
 
-## 安装
+Research Direction Discovery is a portable [Agent Skills](https://agentskills.io/specification) package for discovering, auditing, narrowing, and locking high-value research directions. It combines iterative dialogue, systematic evidence retrieval, mathematical formalization, novelty and feasibility audits, explicit kill criteria, and gate-based planning.
 
-推荐让 Codex 安装固定版本：
+It improves the conditions for rigorous research. It does **not** promise publication, journal placement, or a positive result.
 
-> 请安装 `https://github.com/0neblaze/research-direction-discovery/tree/v0.1.0/skills/research-direction-discovery`
+## Install in one command
 
-也可以使用 Codex 自带的安装脚本：
+**Recommended — GitHub CLI 2.90+:**
 
 ```bash
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo 0neblaze/research-direction-discovery \
-  --ref v0.1.0 \
-  --path skills/research-direction-discovery
+gh skill install 0neblaze/research-direction-discovery research-direction-discovery --agent universal --scope user --pin main
 ```
 
-默认安装位置为 `${CODEX_HOME:-$HOME/.codex}/skills/research-direction-discovery`。安装后，从下一轮对话开始可用。
-
-## 调用示例
-
-```text
-使用 $research-direction-discovery，从零帮我找一个统计学习与优化交叉的研究方向。
-```
-
-```text
-使用 $research-direction-discovery，对这个选题做三轮创新性审计，并明确淘汰条件。
-```
-
-## 仓库结构
-
-```text
-skills/research-direction-discovery/
-├── SKILL.md
-├── agents/openai.yaml
-├── assets/                 # 研究状态、计划书、账本和注册表模板
-├── references/             # 工作流、证据、数学推断和质量标准
-└── scripts/
-    ├── init_research_workspace.py
-    └── validate_research_workspace.py
-```
-
-## 工作区脚本
-
-初始化研究工作区：
+**macOS, Linux, or WSL fallback:**
 
 ```bash
-python3 skills/research-direction-discovery/scripts/init_research_workspace.py /path/to/research-project
+curl -fsSL https://raw.githubusercontent.com/0neblaze/research-direction-discovery/main/install.sh | bash
 ```
 
-校验最小研究状态：
+**Windows PowerShell fallback:**
+
+```powershell
+irm https://raw.githubusercontent.com/0neblaze/research-direction-discovery/main/install.ps1 | iex
+```
+
+Until v0.2.0 is released, all three commands above explicitly track the moving `main` branch. The standalone installers default to the `universal` client and the shared user directory `~/.agents/skills`; selecting `claude-code` uses `~/.claude/skills`. Review any remote script before running it; [safer inspect-first commands](#inspect-before-running) are provided below.
+
+## Contents
+
+- [Install in one command](#install-in-one-command)
+- [Why this skill](#why-this-skill)
+- [What it does](#what-it-does)
+- [Workflow](#workflow)
+- [Installation options](#installation-options)
+- [Supported agent clients](#supported-agent-clients)
+- [Example prompts](#example-prompts)
+- [Research workspace](#research-workspace)
+- [Project structure](#project-structure)
+- [Scientific boundaries](#scientific-boundaries)
+- [License](#license)
+
+## Why this skill
+
+Research-direction advice often fails in predictable ways:
+
+- it starts with a fashionable technique instead of an important problem;
+- it treats “I could not find a paper” as proof of novelty;
+- it hides assumptions, boundary cases, or impossible guarantees;
+- it ignores data, compute, time, mentorship, and ethics constraints;
+- it preserves a weak topic because effort has already been invested; or
+- it promises a journal tier before the contribution exists.
+
+This skill replaces one-shot topic generation with an auditable decision process.
+
+## What it does
+
+- Maps a broad field into objects, failure modes, methods, evidence settings, and applications.
+- Generates substantively different theoretical, methodological, empirical, robustness, and negative-result candidates.
+- Builds a literature matrix around seminal, recent, closest, contradictory, and impossibility results.
+- Formalizes objects, assumptions, targets, baselines, counterexamples, and falsification criteria.
+- Runs three rounds of novelty auditing and a separate feasibility audit.
+- Uses Gates, kill conditions, and pivots to prevent sunk-cost topic preservation.
+- Produces a Research Prospectus, mentor brief, decision log, hypothesis registry, and long-term plan.
+- Adapts user-facing responses to the user's language when host policy permits, while keeping portable state keys and templates in English.
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A["Calibrate goals<br/>and constraints"] --> B["Map the field<br/>and failure modes"]
+    B --> C["Generate<br/>3–7 candidates"]
+    C --> D["Build the evidence<br/>and literature map"]
+    D --> E["Formalize claims,<br/>assumptions, and tests"]
+    E --> F["Run the three-round<br/>novelty audit"]
+    F --> G["Audit feasibility<br/>and non-vacuity"]
+    G --> H{"Pass the Gate?"}
+    H -- "No" --> I["Kill or pivot"]
+    I --> C
+    H -- "Yes" --> J["Lock the direction<br/>and write the prospectus"]
+```
+
+## Installation options
+
+### Target a specific agent client
+
+The official GitHub CLI command handles client-specific paths and update provenance:
 
 ```bash
-python3 skills/research-direction-discovery/scripts/validate_research_workspace.py /path/to/research-project
+gh skill install 0neblaze/research-direction-discovery research-direction-discovery --agent claude-code --scope user --pin main
+gh skill install 0neblaze/research-direction-discovery research-direction-discovery --agent codex --scope user --pin main
+gh skill install 0neblaze/research-direction-discovery research-direction-discovery --agent github-copilot --scope user --pin main
+gh skill install 0neblaze/research-direction-discovery research-direction-discovery --agent opencode --scope user --pin main
 ```
 
-初始化器默认保留已存在的同名文件。只有明确需要覆盖模板生成文件时才使用 `--force`。
+The standalone installers accept the same agent names:
 
-## 使用边界
+```bash
+curl -fsSL https://raw.githubusercontent.com/0neblaze/research-direction-discovery/main/install.sh | bash -s -- --agent claude-code --scope user
+```
 
-- 不用于承诺 Q1/Q2 录用或替代导师、伦理审查和正式同行评议；
-- 不把“组合多个高级术语”视为创新；
-- 找不到相似论文不等于证明原创；
-- 未经用户授权，不会自动在项目中写入研究状态；
-- 需要最新论文、期刊分区或软件状态时，必须使用可核验来源并注明时间口径。
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/0neblaze/research-direction-discovery/main/install.ps1))) -Agent claude-code -Scope user
+```
 
-## English summary
+Use `--scope project` or `-Scope project` for a repository-local install. Use `--dest` or `-Destination` to override the parent skills directory.
 
-Research Direction Discovery is a Chinese-first Codex skill for turning broad interests into precise, auditable, and feasible research directions. It combines iterative dialogue, literature mapping, mathematical formalization, novelty and feasibility audits, explicit kill criteria, and gate-based research planning. It improves the conditions for strong research without promising publication or journal placement.
+### Pin a version
+
+After v0.2.0 is published, pin both the installer and downloaded archive:
+
+```bash
+gh skill install 0neblaze/research-direction-discovery research-direction-discovery --agent universal --scope user --pin v0.2.0
+```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/0neblaze/research-direction-discovery/v0.2.0/install.sh | bash -s -- --ref v0.2.0
+```
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/0neblaze/research-direction-discovery/v0.2.0/install.ps1))) -Ref v0.2.0
+```
+
+### Inspect before running
+
+Download, inspect, and then execute the script if you do not want to pipe remote code directly into a shell:
+
+```bash
+(
+  installer=$(mktemp "${TMPDIR:-/tmp}/research-direction-discovery-install.XXXXXX") || exit
+  trap 'rm -f "$installer"' EXIT HUP INT TERM
+  curl -fsSLo "$installer" \
+    https://raw.githubusercontent.com/0neblaze/research-direction-discovery/main/install.sh &&
+    less "$installer" &&
+    bash "$installer"
+)
+```
+
+```powershell
+$installer = Join-Path ([System.IO.Path]::GetTempPath()) ("research-direction-discovery-install-$([guid]::NewGuid().ToString('N')).ps1")
+try {
+    Invoke-WebRequest https://raw.githubusercontent.com/0neblaze/research-direction-discovery/main/install.ps1 -OutFile $installer -ErrorAction Stop
+    Get-Content $installer -ErrorAction Stop
+    & $installer
+} finally {
+    Remove-Item -LiteralPath $installer -Force -ErrorAction SilentlyContinue
+}
+```
+
+Both scripts support `--help`/`-Help`, dry-run, local-source testing, explicit replacement, and a timestamped backup of an existing installation.
+
+Installations are serialized with a lock directory. If a crash or power loss leaves `.research-direction-discovery.install.lock`, confirm that no installer is still running before removing that stale lock and retrying.
+
+### Manual installation
+
+Download or clone the repository, then copy `skills/research-direction-discovery` into a skills directory supported by your agent client.
+
+```bash
+git clone https://github.com/0neblaze/research-direction-discovery.git
+```
+
+Inspect `SKILL.md` and bundled scripts before installing any third-party skill.
+
+## Supported agent clients
+
+The core package follows the open Agent Skills format and does not depend on a specific model provider. These common locations are supported by the respective clients:
+
+| Client | Project scope | User scope |
+|---|---|---|
+| Claude Code | `.claude/skills/research-direction-discovery` | `~/.claude/skills/research-direction-discovery` |
+| Codex | `.agents/skills/research-direction-discovery` | `~/.agents/skills/research-direction-discovery` |
+| GitHub Copilot | `.agents/skills/...` or `.github/skills/...` | `~/.agents/skills/...` or `~/.copilot/skills/...` |
+| OpenCode | `.agents/skills/...` or `.opencode/skills/...` | `~/.agents/skills/...` or `~/.config/opencode/skills/...` |
+
+The optional `agents/openai.yaml` file improves presentation in compatible OpenAI clients. The core workflow does not require it.
+
+## Example prompts
+
+```text
+Use the research-direction-discovery skill to help me narrow a research direction
+at the intersection of statistical learning and optimization. I have nine months,
+public data, and no dedicated research mentor.
+```
+
+```text
+Audit this topic for exact novelty, feasibility, hidden assumptions, and kill
+conditions. Do not protect the idea if the closest literature already covers it.
+```
+
+```text
+Use the research-direction-discovery skill to compare three candidate topics.
+Keep the state keys in English, but respond in the language I use.
+```
+
+## Research workspace
+
+The package includes deterministic scripts for creating and validating persistent research state.
+
+Initialize a workspace:
+
+```bash
+python3 skills/research-direction-discovery/scripts/init_research_workspace.py \
+  /path/to/research-project
+```
+
+Validate its minimum state:
+
+```bash
+python3 skills/research-direction-discovery/scripts/validate_research_workspace.py \
+  /path/to/research-project
+```
+
+The initializer preserves existing files by default. Use `--force` only when you intentionally want to replace files created from the bundled templates.
+
+## Project structure
+
+```text
+.
+├── install.sh                        # macOS, Linux, and WSL installer
+├── install.ps1                       # Windows PowerShell installer
+├── README.md                         # Default English documentation
+├── README.zh-CN.md                   # Simplified Chinese documentation
+└── skills/
+    └── research-direction-discovery/
+        ├── SKILL.md                  # Canonical agent instructions
+        ├── LICENSE
+        ├── agents/
+        │   └── openai.yaml           # Optional OpenAI client metadata
+        ├── assets/                   # Research-state and planning templates
+        ├── references/               # Detailed protocols and quality standards
+        └── scripts/
+            ├── init_research_workspace.py
+            └── validate_research_workspace.py
+```
+
+## Scientific boundaries
+
+This skill must not:
+
+- promise Q1/Q2 publication, acceptance, or journal placement;
+- treat technical complexity as scientific importance;
+- call an idea novel merely because no overlap appeared in one search;
+- turn a single metric improvement into a complete contribution;
+- hide leakage, untestable assumptions, vacuous guarantees, or missing baselines;
+- write persistent project state without explicit authorization; or
+- preserve a failed direction by silently lowering its original standard.
 
 ## License
 
-[MIT](LICENSE)
+Distributed under the [MIT License](LICENSE).

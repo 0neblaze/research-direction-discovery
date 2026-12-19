@@ -1,0 +1,20 @@
+# Hide tracked high-token lockfiles, minified bundles, and scratch dirs from rg/fd
+*.lock
+Cargo.lock
+uv.lock
+pixi.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+go.sum
+*.min.js
+*.min.css
+*.map
+*.csv
+*.tsv
+*.pdf
+.cache/
+dist/
+work/

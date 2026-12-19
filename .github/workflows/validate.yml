@@ -1,0 +1,27 @@
+name: Validate Skill Repository
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository structure and metadata
+        run: python -B tests/validate_repository.py
+      - name: Run installer tests
+        run: python -B -m unittest tests/test_installers.py
+      - name: Run repository invariant checks
+        run: python -B tools/repo.py check

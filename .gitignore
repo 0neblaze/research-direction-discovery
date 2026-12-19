@@ -2,3 +2,18 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# >>> ai-repo-blueprint:agent-skills >>>
+.cache/
+work/
+*.log
+.claude/
+.cursor/
+.codex/
+.gemini/
+CLAUDE.local.md
+AGENTS.override.md
+*PLAN*.md
+*AUDIT*.md
+*SCRATCH*.md
+# <<< ai-repo-blueprint:agent-skills <<<
